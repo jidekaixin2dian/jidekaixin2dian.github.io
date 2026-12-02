@@ -25,9 +25,10 @@ for (const project of projects) {
     await localAsset(project.image, project.id);
     await localAsset(project.image.replace('.png', '-2x.webp'), project.id);
   }
-  urls.add(`https://github.com/jidekaixin2dian/${project.repo}`);
+  const repository = `https://github.com/${project.owner || 'jidekaixin2dian'}/${project.repo}`;
+  urls.add(repository);
   if (project.release) {
-    urls.add(`https://github.com/jidekaixin2dian/${project.repo}/releases/tag/v${project.release.version}`);
+    urls.add(`${repository}/releases/tag/v${project.release.version}`);
     if (!project.release.summary) errors.push(`${project.id}: missing release summary`);
   }
   for (const [label, link] of project.links) {
@@ -55,6 +56,17 @@ for (const file of ['index.html', 'studio.html', 'journey.html']) {
 // Journey has its own narrative data; check those public destinations too.
 const journey = await readFile(path.join(root, 'journey.js'), 'utf8');
 for (const match of journey.matchAll(/https:\/\/github\.com\/[^'"\s<>]+/g)) urls.add(match[0]);
+
+// Old screenshots stay available at their public URLs. Active galleries must use the published version.
+const fps = projects.find(project => project.id === 'fps');
+const fpsImagePrefix = 'images/fps-' + fps.release.version.replaceAll('.', '') + '-';
+for (const file of ['projects.js', 'site.js', 'studio.js', 'journey.html', 'journey.js', 'journey-scene.js']) {
+  const source = await readFile(path.join(root, file), 'utf8');
+  for (const [asset] of source.matchAll(/images\/fps-[\w-]+\.webp/g)) {
+    if (!asset.startsWith(fpsImagePrefix)) errors.push(`${file}: outdated FpsTune screenshot ${asset}`);
+    await localAsset(asset, file);
+  }
+}
 
 function githubEndpoint(link) {
   const url = new URL(link);

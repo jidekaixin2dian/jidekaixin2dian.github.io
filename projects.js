@@ -8,12 +8,12 @@ window.PORTFOLIO_PROJECTS = [
     "category": "windows",
     "tags": "C# / WPF / .NET 10",
     "description": "把系统调校变成有依据的选择。从检测、审阅到实测与还原，开局前一次准备好。",
-    "image": "images/fps-060-home.webp",
-    "imageAlt": "FPS 帧律 v0.6.0 的首页，展示开局准备、系统状态和常用入口",
+    "image": "images/fps-080-home.webp",
+    "imageAlt": "FPS 帧律 v0.8.0 工作台，显示系统状态、开局准备和一键优化入口。",
     "subtitle": "这项调校值不值得留，用同一台电脑做一次 A/B 对照。",
     "problem": "系统设置、驱动画质和游戏准备散落在不同入口。改了什么、是否有效、怎样恢复，都需要清楚的记录。",
     "approach": "GUI 与 CLI 共用调校引擎，逐项解释状态、权限和副作用。写入受支持的设置前保存原值，再用同机 A/B 与性能会话判断是否保留。",
-    "result": "v0.5.0 新增前后对照、收益档案与卡顿取证。v0.6.0 细分帧采样失败原因，将 A/B 高级入口移到「优化 → 对照一下」旁，设置保存失败时恢复真实状态。",
+    "result": "v0.8.0 的优化目录有 49 项。某项读不到当前值时会单独说明原因，其余项目继续检测。「我的方案」也能保存本工具生成的 ICC 配色和数字振动设置。",
     "boundary": "不承诺固定帧率收益。真实 FPS 需要官方 PresentMon；ICC 效果取决于应用支持。缓存清理不能还原。",
     "links": [
       [
@@ -33,14 +33,84 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/jidekaixin2dian/fps-tune/blob/main/catalog/catalog.json"
       ],
       [
-        "截图对应版本 · v0.6.0",
-        "https://github.com/jidekaixin2dian/fps-tune/releases/tag/v0.6.0"
+        "截图与更新说明 · v0.8.0",
+        "https://github.com/jidekaixin2dian/fps-tune/releases/tag/v0.8.0"
       ]
     ],
     "release": {
-      "version": "0.6.0",
-      "summary": "帧采样失败时区分权限不足、图形事件丢失和目标未渲染。",
-      "date": "2026-11-18"
+      "version": "0.8.0",
+      "summary": "单项检测失败时会标明原因，其余项继续检查。诊断包也会记录这些错误，并隐去用户名和路径。",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "factmesh",
+    "name": "FactMesh · 汇报数字核对",
+    "repo": "dsh-factmesh",
+    "role": "原创插件",
+    "category": "agent",
+    "tags": "DeepSeek Harness / PPTX / XLSX",
+    "description": "把 PPT 汇报里的数字与 Excel 底表逐项核对。点开一条差异，就能找到对应的幻灯片和单元格。",
+    "subtitle": "汇报上的这个数字，来自底表的哪一格？",
+    "problem": "每月更新汇报时，同一个指标可能换了页码或单元格。只看两个数是否相等，很难确认期间和单位也对得上。",
+    "approach": "逐项展示页码、单元格和计算依据，保留人工确认的对应关系。下期换表后，按指标、期间和单位重新定位。",
+    "result": "正式版 v0.1.0 支持逐项核对。v0.1.1-alpha.2 预览版可选文件和月份直接开始，默认取第一张可见的普通工作表，底表未变时跳过重复读取。",
+    "boundary": "遇到无法求值的公式或尚未确认的对应关系，结果会单独标记，留给做报表的人核实。",
+    "links": [
+      [
+        "项目文档",
+        "https://github.com/jidekaixin2dian/dsh-factmesh#readme"
+      ],
+      [
+        "正式版 · v0.1.0",
+        "https://github.com/jidekaixin2dian/dsh-factmesh/releases/tag/v0.1.0"
+      ],
+      [
+        "预览版 · v0.1.1-alpha.2",
+        "https://github.com/jidekaixin2dian/dsh-factmesh/releases/tag/v0.1.1-alpha.2"
+      ],
+      [
+        "社区目录已收录 · #16933",
+        "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/16933"
+      ]
+    ],
+    "release": {
+      "version": "0.1.1-alpha.2",
+      "summary": "预览版可按月份核对，底表未变时跳过重复读取。正式版为 v0.1.0。",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "id": "receipt",
+    "name": "Run Receipt · 定时任务验收箱",
+    "repo": "dsh-run-receipt",
+    "role": "原创插件 · Beta",
+    "category": "agent",
+    "tags": "DeepSeek Harness / Markdown",
+    "description": "在 DSH 侧栏查一趟定时任务：消息送到了吗，这轮跑完了吗，约定的报告写出来了吗？",
+    "subtitle": "计划跑完了，报告也交了吗？",
+    "problem": "定时计划显示结束时，仍要翻会话和文件，才能知道报告是不是这一轮写的、有没有漏掉某一节。",
+    "approach": "把计划的投递回执、对应会话和验收时的文件版本放在一起。可以为 Markdown 报告列出必需的标题。",
+    "result": "v0.1.0-beta.2 支持按计划名查记录，也能核对本轮通过 apply_patch 写入的报告、文件版本和必需标题。",
+    "boundary": "验收针对每次新建会话的原生计划。文件后来被其他运行改写时，当前文件版本与当时的验收记录分别显示。",
+    "links": [
+      [
+        "项目文档",
+        "https://github.com/jidekaixin2dian/dsh-run-receipt#readme"
+      ],
+      [
+        "Beta 发行说明",
+        "https://github.com/jidekaixin2dian/dsh-run-receipt/releases/tag/v0.1.0-beta.2"
+      ],
+      [
+        "社区目录申请 · #20643",
+        "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20643"
+      ]
+    ],
+    "release": {
+      "version": "0.1.0-beta.2",
+      "summary": "Beta 版可按计划名查运行记录，核对本轮写出的报告版本和必需的 Markdown 标题。",
+      "date": "2026-12-02"
     }
   },
   {
@@ -54,12 +124,16 @@ window.PORTFOLIO_PROJECTS = [
     "subtitle": "工具可以很多，这一轮只带需要的。",
     "problem": "MCP 服务器越装越多，每个工具的完整 schema 都会进入请求。还没开始对话，上下文已被工具说明占去一部分。",
     "approach": "把配置与暴露分开：按服务器分组，在 prompt 组装前隐藏不需要的工具 schema；MCP 进程继续运行，组可以随时恢复。",
-    "result": "v0.2.2 让设置页和模型工具共用分组、逐工具开关、预设和规则。设置保存成功后才生效，写入失败会保留原配置。",
+    "result": "v0.2.7 按单个工具估算节省量。整组和组内工具同时关闭时只计算一次。MCP 配置被启动设置覆盖后，可以回到实际生效的配置文件里修改。",
     "boundary": "token 数是 schema 与 Skill 描述的估算，不是模型分词器的精确值。部分在 Agent 作用域动态注册的 MCP 工具不能由该插件隐藏。独立社区插件，不代表 DeepSeek 官方产品。",
     "links": [
       [
         "项目文档",
         "https://github.com/jidekaixin2dian/dsh-toolgate#readme"
+      ],
+      [
+        "工具预算与配置来源 · v0.2.7",
+        "https://github.com/jidekaixin2dian/dsh-toolgate/releases/tag/v0.2.7"
       ],
       [
         "Desktop 市场与 Web CLI 安装说明 · #19",
@@ -80,24 +154,24 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "visual": "context",
     "release": {
-      "version": "0.2.2",
-      "summary": "工具分组、逐项开关和预设共用同一套操作，保存成功后才生效。",
-      "date": "2026-11-17"
+      "version": "0.2.7",
+      "summary": "可以查看单个工具占用的上下文预算。整组和单项都关闭时，节省量只计算一次。",
+      "date": "2026-12-02"
     }
   },
   {
     "id": "team",
     "name": "Team Flow · 团队插话助手",
     "repo": "dsh-team-flow",
-    "role": "原创插件 · Alpha",
+    "role": "原创插件",
     "category": "agent",
     "tags": "DSH / TypeScript / Agent Teams",
     "description": "主代理等队友时，也能及时接到你的新想法。结束这一次等待，队友继续工作。",
     "subtitle": "你说下一步，团队继续做。",
     "problem": "Agent Teams 的主代理停在 wait_agent 中时，新消息可能要等队友变化或等待超时后才能被下一步领取。",
     "approach": "复用宿主当版的官方 Team 工具，识别同一 Lead 的 user Steer，仅结束本次等待，再由原生 AgentLoop 领取原消息；不取消队友，也不重发消息。",
-    "result": "v0.2.1 在 DSH 0.2.2-rc.1 上处理了一个时序问题。主代理收到插话时，尚未启动的前台 workflow 会稍后再跑，已运行的工作流与队友继续工作。",
-    "boundary": "Alpha 预览。验证使用 Mock 推理与真实本地 Node PTC，不代表真实模型延迟或完整 Desktop UI 验收。SSH、Python PTC 与任意第三方插件组合未验证。基于 DeepSeek Harness 官方 Agent Teams，独立社区实现，非上游已合入修复。",
+    "result": "v0.2.3 适配 DSH 0.2.3-alpha.3。主代理在 PTC 里等待队友时也能收到插话。如果 Workflow 工具改过名，可以在配置里填入新名称。",
+    "boundary": "只响应同一主代理会话里的 Steer。正常排队的消息保留原有顺序，已经运行的工作流和队友继续执行。使用前需启用 DSH 官方 Agent Teams。",
     "links": [
       [
         "项目文档",
@@ -108,8 +182,8 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/jidekaixin2dian/dsh-team-flow/pull/17"
       ],
       [
-        "Alpha 发行版",
-        "https://github.com/jidekaixin2dian/dsh-team-flow/releases"
+        "插话与工作流兼容说明 · v0.2.3",
+        "https://github.com/jidekaixin2dian/dsh-team-flow/releases/tag/v0.2.3"
       ],
       [
         "验证矩阵",
@@ -122,9 +196,9 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "visual": "team",
     "release": {
-      "version": "0.2.1",
-      "summary": "主代理收到插话时，让尚未启动的前台工作流稍后再跑。",
-      "date": "2026-11-10"
+      "version": "0.2.3",
+      "summary": "等队友时可以插话。下一次前台工作流会等这条消息先处理，正在执行的工作流继续运行。",
+      "date": "2026-12-02"
     }
   },
   {
@@ -138,7 +212,7 @@ window.PORTFOLIO_PROJECTS = [
     "subtitle": "看到文件，就能接着处理。",
     "problem": "Agent 给出文件后，复制路径、找应用、定位文件夹往往还要切换窗口。不同位置的引用也缺少统一操作入口。",
     "approach": "为聊天引用、交付卡片、工具结果和提供路径的侧栏接入右键菜单，沿用宿主的文件接口与路径授权。",
-    "result": "支持打开、定位、预览、另存与键盘菜单。v0.1.23 让每个菜单独立处理取消，连续打开两个菜单时，关闭前一个不会打断后一个。",
+    "result": "v0.1.25 可以在文档预览标题上点右键，直接操作这份预览所属会话的文件。切换工作目录后，相对路径按新目录查找。预览的原文件暂时找不到时，可以重试。",
     "boundary": "用于 DSH 图形与 Web 界面。应用列表取决于系统关联；文件访问遵守宿主授权，HTML / SVG 默认静态预览并阻止脚本和外部资源。",
     "links": [
       [
@@ -146,8 +220,8 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/jidekaixin2dian/dsh-file-actions#readme"
       ],
       [
-        "菜单取消与缓存生命周期 · #26",
-        "https://github.com/jidekaixin2dian/dsh-file-actions/pull/26"
+        "文档预览与相对路径 · #28",
+        "https://github.com/jidekaixin2dian/dsh-file-actions/pull/28"
       ],
       [
         "当前发行版",
@@ -159,15 +233,40 @@ window.PORTFOLIO_PROJECTS = [
       ]
     ],
     "release": {
-      "version": "0.1.23",
-      "summary": "连续打开两个右键菜单时，取消前一个不会再打断后一个。",
-      "date": "2026-11-17"
+      "version": "0.1.25",
+      "summary": "右键文档预览标题即可操作所属会话的文件。换工作目录后，相对路径也会跟着更新。",
+      "date": "2026-12-02"
     }
+  },
+  {
+    "id": "todo",
+    "name": "小明智能体 · 中文待办清单",
+    "repo": "tokenow-todo-agent",
+    "role": "实战题作品",
+    "category": "agent",
+    "tags": "Node.js / DeepSeek / REST",
+    "description": "用日常中文记待办、改日期、勾掉已完成的事。对话旁边的看板跟着更新，任务保存在本地。",
+    "subtitle": "把「明天交报告，优先级设为高」记到待办清单里。",
+    "problem": "口头说的任务常带着日期、优先级或子任务。改同名待办时，也要先弄清指的是哪一条。",
+    "approach": "基于词元启明的实战题模板实现。接入 DeepSeek 时，模型调用待办工具；没有密钥时，可以用本地中文规则处理常用指令。",
+    "result": "支持分拆子任务、修改截止日期和按到期情况筛选。对话和看板共用本地存储，刷新页面后仍可继续。",
+    "boundary": "完整自然语言理解需要配置自己的 DeepSeek 密钥。离线模式按内置中文规则解析。",
+    "links": [
+      [
+        "项目文档",
+        "https://github.com/jidekaixin2dian/tokenow-todo-agent#readme"
+      ],
+      [
+        "原始实战题模板",
+        "https://github.com/TokeNow/todo-agent"
+      ]
+    ]
   },
   {
     "id": "desktop",
     "name": "DSH Windows MCP",
     "repo": "dsh-windows-mcp",
+    "owner": "helloHub1212",
     "role": "上游贡献 · 已合入",
     "category": "agent",
     "tags": "DSH / Windows / MCP",
@@ -292,16 +391,20 @@ window.PORTFOLIO_PROJECTS = [
     "subtitle": "空间从哪里来，清理之前先弄清楚。",
     "problem": "Windows 的编码、junction 和系统目录容易让磁盘报告失真。占得多，也不等于可以直接删除。",
     "approach": "基于 Khazix 的原始 skill 完成 Windows 特化：UTF-8、固定盘整机扫描、兼容链接覆盖诊断、服务状态提示与受边界约束的回收站删除。",
-    "result": "v1.5.0 按固定盘检查分页文件和回收站，并探测 WSL 数据盘。新增结果写入分析 JSON，供进一步核对磁盘占用。",
+    "result": "从 v1.6.0 起，报告会交代哪些目录没能扫全。v1.7.0 修复了 Windows 打开文件夹后窗口藏在后台的问题。如果系统阻止切到前台，报告会提示去任务栏找已打开的窗口。",
     "boundary": "原始设计、分诊体系与安全模型来自数字生命卡兹克（Khazix）。我的工作是 Windows 特化与维护。系统占用段没有删除按钮；目录尺寸与驱动未匹配数不能直接当成可回收量。",
     "links": [
+      [
+        "打开报告中的文件夹 · v1.7.0",
+        "https://github.com/jidekaixin2dian/storage-analyzer/releases/tag/v1.7.0"
+      ],
       [
         "维护说明",
         "https://github.com/jidekaixin2dian/storage-analyzer#readme"
       ],
       [
-        "v1.5.0 发行记录",
-        "https://github.com/jidekaixin2dian/storage-analyzer/releases/tag/v1.5.0"
+        "扫描覆盖与诊断 · v1.6.0",
+        "https://github.com/jidekaixin2dian/storage-analyzer/releases/tag/v1.6.0"
       ],
       [
         "原始项目",
@@ -309,15 +412,16 @@ window.PORTFOLIO_PROJECTS = [
       ]
     ],
     "release": {
-      "version": "1.5.0",
-      "summary": "逐盘检查分页文件与回收站，并在分析结果中列出 WSL 虚拟磁盘。",
-      "date": "2026-11-15"
+      "version": "1.7.0",
+      "summary": "在 Windows 报告中打开文件夹时，资源管理器会尝试切到前台。窗口留在后台时，报告会提示从任务栏打开。",
+      "date": "2026-11-28"
     }
   },
   {
     "id": "codex",
     "name": "DSH Codex UI",
     "repo": "dsh-codex-ui",
+    "owner": "MichengAI",
     "role": "开源贡献",
     "category": "interface",
     "tags": "UI / Theme tokens",
@@ -343,6 +447,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "pi",
     "name": "pi-web",
     "repo": "pi-web",
+    "owner": "agegr",
     "role": "开源贡献",
     "category": "agent",
     "tags": "Provider catalog / API",
@@ -373,20 +478,54 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "restart",
+    "name": "DSH Desktop Restart",
+    "repo": "dsh-desktop-restart",
+    "owner": "luoshuizhiwei",
+    "role": "上游贡献 · 已合入",
+    "category": "interface",
+    "tags": "DSH Desktop / 插件兼容",
+    "description": "参与修复 DSH 桌面端升级后重启按钮变灰的问题，让插件能识别新版连接接口。",
+    "subtitle": "让重启插件识别新版桌面端的连接接口。",
+    "problem": "DSH 0.2.3 更换了连接接口。旧插件误以为宿主缺少服务，重启和保存设置都会失败。",
+    "approach": "优先使用新版 admit 接口，并保留旧宿主的处理方式，让插件继续按宿主的判断执行操作。",
+    "result": "上游合入了我的接口兼容补丁 #4，随后补齐真机所需的依赖注入，随 v0.4.14 发布。维护者在三个隔离宿主版本上做了真机复验。",
+    "boundary": "插件由 luoshuizhiwei 维护。我负责此次接口适配，依赖注入和发行验证由上游完成。",
+    "links": [
+      [
+        "兼容修复 · #4",
+        "https://github.com/luoshuizhiwei/dsh-desktop-restart/pull/4"
+      ],
+      [
+        "上游发行与真机验证 · v0.4.14",
+        "https://github.com/luoshuizhiwei/dsh-desktop-restart/releases/tag/v0.4.14"
+      ],
+      [
+        "上游项目",
+        "https://github.com/luoshuizhiwei/dsh-desktop-restart"
+      ]
+    ]
+  },
+  {
     "id": "wallpaper",
     "name": "DSH Wallpaper Engine",
     "repo": "dsh-wallpaper-engine",
+    "owner": "elysia395",
     "role": "上游贡献 · 已合入",
     "category": "interface",
     "tags": "Wallpaper / 场景渲染",
     "compact": true,
-    "description": "修复场景壁纸装载时的模糊占位和首帧超时后的空白画面。",
-    "subtitle": "场景还没渲染出来时，也能先看到清晰的壁纸。",
-    "problem": "场景壁纸放大全屏后，占位图会模糊。渲染器迟迟不返回首帧时，页面还可能一直空白。",
-    "approach": "全屏占位读取作者原图，壁纸库继续用缩略图。渲染超时后显示备用画面，切换场景时忽略旧请求。",
-    "result": "上游已合入 #347。较早的字体提案 #100 已关闭、未合入。",
-    "boundary": "壁纸引擎由 elysia395 与社区维护，我参与了加载与回退体验的修复。",
+    "description": "让会话表格的玻璃底色可以单独关闭，也修复了场景壁纸等待首帧时的空白画面。",
+    "subtitle": "保留喜欢的壁纸，也能单独调整表格的底色。",
+    "problem": "开启壁纸的玻璃效果后，有时只想还原表格样式。另一个问题出现在场景加载时，首帧迟迟不来，壁纸可能一直空白。",
+    "approach": "给会话表格单独加了底色开关，其他玻璃效果保留。场景加载时先显示作者原图，首帧超时则显示备用画面。",
+    "result": "两项修改都已合入上游。#407 增加表格底色开关，#347 修复壁纸加载与回退。",
+    "boundary": "壁纸引擎由 elysia395 与社区维护。我的贡献集中在表格显示和场景加载。",
     "links": [
+      [
+        "会话表格底色开关 · #407",
+        "https://github.com/elysia395/dsh-wallpaper-engine/pull/407"
+      ],
       [
         "场景壁纸首帧回退 · #347",
         "https://github.com/elysia395/dsh-wallpaper-engine/pull/347"
@@ -409,6 +548,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "sidebar",
     "name": "DSH Better Sidebar",
     "repo": "DSH-better-sidebar",
+    "owner": "omdsh-dev",
     "role": "上游提案 · 开放中",
     "category": "interface",
     "tags": "Plugins / Workbench",
@@ -417,7 +557,7 @@ window.PORTFOLIO_PROJECTS = [
     "subtitle": "任务结束，把对话区还给正在聊天的人。",
     "problem": "子代理或后台任务会自动展开侧栏，结束后仍占用对话区。",
     "approach": "提供默认关闭的选项。当前会话的相关任务全部结束并持续空闲三秒后，收回由任务自动打开的侧栏。",
-    "result": "已提交上游 PR #738。截至 2026-11-18，PR 仍开放。",
+    "result": "截至 2026-12-02，侧栏自动收起提案 #738 仍在上游讨论中。",
     "boundary": "此处记录公开提案的行为，合入与发行进展见上游。",
     "links": [
       [

@@ -10,7 +10,7 @@
   for (const project of releases) {
     const link = document.createElement('a');
     link.className = 'release-entry';
-    link.href = 'https://github.com/jidekaixin2dian/' + project.repo + '/releases/tag/v' + project.release.version;
+    link.href = 'https://github.com/' + (project.owner || 'jidekaixin2dian') + '/' + project.repo + '/releases/tag/v' + project.release.version;
     link.innerHTML = `<span><strong>${project.name}</strong><small>v${project.release.version} ↗</small></span><p>${project.release.summary}</p><time datetime="${project.release.date}">${project.release.date}</time>`;
     releaseList.append(link);
   }
@@ -32,10 +32,7 @@
   const catalogMerges = prs.filter(pr => pr.status === 'merged' && pr.repo === 'awesome-dsh-plugin/awesome-dsh-plugin').length;
   document.getElementById('pr-count').textContent = `${count('merged')} 个已合入（含 ${catalogMerges} 项插件目录更新）· ${count('open')} 个开放中 · ${count('closed')} 个已关闭未合入`;
   const highlights = document.getElementById('pr-highlights');
-  const featured = new Set(['dsh-windows-mcp/13','dsh-wallpaper-engine/347','pi-web/1462','DSH-better-sidebar/738']);
-  for (const pr of prs) {
-    if (featured.has(pr.repo.split('/')[1] + '/' + pr.number)) highlights.append(prLink(pr));
-  }
+  for (const pr of prs.slice(0, 4)) highlights.append(prLink(pr));
   const archive = document.getElementById('pr-list');
   for (const pr of prs) archive.append(prLink(pr, true));
   document.querySelector('#pr-archive summary').textContent = '查看全部 ' + prs.length + ' 个 PR';
