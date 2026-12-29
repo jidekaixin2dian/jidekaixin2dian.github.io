@@ -42,25 +42,42 @@ for (const project of projects) {
 }
 vm.runInNewContext(await readFile(path.join(root, 'activity.js'), 'utf8'), context);
 const contributions = context.window.PORTFOLIO_ACTIVITY.prs;
-const recordedPRs = new Map();
+const recordedPRs = new Set();
 for (const pr of contributions) {
   const url = `https://github.com/${pr.repo}/pull/${pr.number}`;
-  if (recordedPRs.has(url) || !pr.title || !['merged','open','closed'].includes(pr.status)) errors.push(`Invalid PR record: ${url}`);
-  recordedPRs.set(url, pr.status);
+  if (recordedPRs.has(url) || !pr.title || pr.status !== 'merged') errors.push(`Invalid PR record: ${url}`);
+  recordedPRs.add(url);
   urls.add(url);
 }
-for (const file of ['index.html', 'studio.html', 'journey.html']) {
+// Check detail sheets against the same list of accepted upstream contributions.
+for (const url of urls) {
+  if (/^https:\/\/github\.com\/(?!jidekaixin2dian\/)[^/]+\/[^/]+\/pull\/\d+$/i.test(url) && !recordedPRs.has(url)) {
+    errors.push(`Missing merged upstream PR record: ${url}`);
+  }
+}
+for (const file of ['index.html', 'classic.html', 'studio.html', 'journey.html']) {
   const source = await readFile(path.join(root, file), 'utf8');
   for (const match of source.matchAll(/(?:src|href)=["']([^"']+)["']/g)) await localAsset(match[1], file);
 }
-// Journey has its own narrative data; check those public destinations too.
-const journey = await readFile(path.join(root, 'journey.js'), 'utf8');
-for (const match of journey.matchAll(/https:\/\/github\.com\/[^'"\s<>]+/g)) urls.add(match[0]);
+// The home page also loads its project galleries dynamically and hosts its own fonts.
+vm.runInNewContext(await readFile(path.join(root, 'project-icons.js'), 'utf8'), context);
+for (const id of ids) {
+  const icon = context.window.projectIcon(id);
+  for (const [,asset] of icon.matchAll(/src="([^"]+)"/g)) await localAsset(asset, 'project-icons.js');
+}
+const home = await readFile(path.join(root, 'home.js'), 'utf8');
+for (const [,asset] of home.matchAll(/['"]((?:images\/)?[\w-]+\.(?:png|webp))['"]/g)) await localAsset(asset, 'home.js');
+for (const [,id] of (await readFile(path.join(root, 'index.html'), 'utf8')).matchAll(/data-project="([^"]+)"/g)) {
+  if (!ids.has(id)) errors.push(`Unknown home project: ${id}`);
+}
+const css = await readFile(path.join(root, 'home.css'), 'utf8');
+for (const [,asset] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) await localAsset(asset, 'home.css');
+await localAsset('share-cover.png','Open Graph');
 
 // Old screenshots stay available at their public URLs. Active galleries must use the published version.
 const fps = projects.find(project => project.id === 'fps');
 const fpsImagePrefix = 'images/fps-' + fps.release.version.replaceAll('.', '') + '-';
-for (const file of ['projects.js', 'site.js', 'studio.js', 'journey.html', 'journey.js', 'journey-scene.js']) {
+for (const file of ['projects.js', 'home.js', 'site.js', 'studio.js']) {
   const source = await readFile(path.join(root, file), 'utf8');
   for (const [asset] of source.matchAll(/images\/fps-[\w-]+\.webp/g)) {
     if (!asset.startsWith(fpsImagePrefix)) errors.push(`${file}: outdated FpsTune screenshot ${asset}`);
@@ -92,10 +109,10 @@ if (process.argv.includes('--online')) {
       try {
         const response = await fetch(endpoint || url, { headers, signal: AbortSignal.timeout(20000) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        if (recordedPRs.has(url)) {
+        if (endpoint?.includes('/pulls/')) {
           const pr = await response.json();
           const state = pr.merged_at ? 'merged' : pr.state;
-          if (state !== recordedPRs.get(url)) throw new Error(`PR status changed to ${state}`);
+          if (state !== 'merged') throw new Error(`PR status changed to ${state}`);
         }
         if (endpoint?.includes('releases?') && !(await response.json()).length) throw new Error('No published releases');
         failure = null;

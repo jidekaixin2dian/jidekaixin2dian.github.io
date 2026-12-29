@@ -1,12 +1,26 @@
-// Public upstream PRs authored by jidekaixin2dian. Dates use UTC.
+// Merged public upstream PRs authored by jidekaixin2dian. Dates use UTC.
 window.PORTFOLIO_ACTIVITY = {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-29",
   "prs": [
+    {
+      "repo": "A7s-AI/a7s-builder",
+      "number": 33,
+      "title": "修复 Windows 缺少符号链接权限时的测试失败",
+      "status": "merged",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
+      "number": 20846,
+      "title": "将 Recall Search 加入社区插件目录",
+      "status": "merged",
+      "date": "2026-12-04"
+    },
     {
       "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
       "number": 20643,
-      "title": "提交 Run Receipt 的社区插件目录申请",
-      "status": "open",
+      "title": "将 Run Receipt 加入社区插件目录",
+      "status": "merged",
       "date": "2026-12-02"
     },
     {
@@ -52,25 +66,11 @@ window.PORTFOLIO_ACTIVITY = {
       "date": "2026-11-10"
     },
     {
-      "repo": "elysia395/dsh-wallpaper-engine",
-      "number": 316,
-      "title": "改进场景壁纸占位图与首帧回退",
-      "status": "closed",
-      "date": "2026-11-04"
-    },
-    {
       "repo": "agegr/pi-web",
       "number": 1462,
       "title": "拖选路径文字时保持目录选择器打开",
       "status": "merged",
       "date": "2026-11-02"
-    },
-    {
-      "repo": "elysia395/dsh-wallpaper-engine",
-      "number": 261,
-      "title": "减少拖动壁纸颜色和滑块时的重复更新",
-      "status": "closed",
-      "date": "2026-10-28"
     },
     {
       "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
@@ -92,20 +92,6 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "将 Toolgate 加入社区插件目录",
       "status": "merged",
       "date": "2026-10-19"
-    },
-    {
-      "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
-      "number": 8164,
-      "title": "提交早期项目 dsh-context-budget 的目录条目",
-      "status": "closed",
-      "date": "2026-10-19"
-    },
-    {
-      "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
-      "number": 7944,
-      "title": "提议更新 Team Flow 早期预览版的兼容信息",
-      "status": "closed",
-      "date": "2026-10-18"
     },
     {
       "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
@@ -134,27 +120,6 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "从 provider 目录解析模型发现端点",
       "status": "merged",
       "date": "2026-09-30"
-    },
-    {
-      "repo": "agegr/pi-web",
-      "number": 916,
-      "title": "提议从上游端点同步提供商的模型列表",
-      "status": "closed",
-      "date": "2026-09-30"
-    },
-    {
-      "repo": "elysia395/dsh-wallpaper-engine",
-      "number": 100,
-      "title": "让壁纸插件的界面字体跟随宿主设置",
-      "status": "closed",
-      "date": "2026-09-29"
-    },
-    {
-      "repo": "omdsh-dev/DSH-better-sidebar",
-      "number": 738,
-      "title": "在后台任务结束后，自动收回先前展开的侧栏",
-      "status": "open",
-      "date": "2026-09-21"
     }
   ]
 };

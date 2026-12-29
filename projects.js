@@ -7,18 +7,22 @@ window.PORTFOLIO_PROJECTS = [
     "role": "原创项目",
     "category": "windows",
     "tags": "C# / WPF / .NET 10",
-    "description": "把系统调校变成有依据的选择。从检测、审阅到实测与还原，开局前一次准备好。",
-    "image": "images/fps-080-home.webp",
-    "imageAlt": "FPS 帧律 v0.8.0 工作台，显示系统状态、开局准备和一键优化入口。",
-    "subtitle": "这项调校值不值得留，用同一台电脑做一次 A/B 对照。",
+    "description": "给 Windows 游戏做调校。改动前留好原值，改动后在同一台电脑上测一遍，再决定要不要保留。",
+    "image": "images/fps-200-home.webp",
+    "imageAlt": "FPS 帧律 v2.0.0 的运行控制台，使用隔离的示例配置。",
+    "subtitle": "这项设置改了，游戏跑得更稳了吗？",
     "problem": "系统设置、驱动画质和游戏准备散落在不同入口。改了什么、是否有效、怎样恢复，都需要清楚的记录。",
-    "approach": "GUI 与 CLI 共用调校引擎，逐项解释状态、权限和副作用。写入受支持的设置前保存原值，再用同机 A/B 与性能会话判断是否保留。",
-    "result": "v0.8.0 的优化目录有 49 项。某项读不到当前值时会单独说明原因，其余项目继续检测。「我的方案」也能保存本工具生成的 ICC 配色和数字振动设置。",
-    "boundary": "不承诺固定帧率收益。真实 FPS 需要官方 PresentMon；ICC 效果取决于应用支持。缓存清理不能还原。",
+    "approach": "桌面端和命令行共用调校引擎。应用前逐项说明影响并保存可恢复的原值，应用后用同机 A/B 测试比较表现。",
+    "result": "v2.0.0 支持 20 个需重启项目的单项复测。先采集 60 秒数据，手动重启后可以接着测，也可以只还原这一次改动。",
+    "boundary": "前后差异不能单独证明改动有效。采集真实帧率需要 PresentMon，ICC 效果取决于应用支持，清理缓存后无法还原。",
     "links": [
       [
         "项目文档",
         "https://github.com/jidekaixin2dian/fps-tune#readme"
+      ],
+      [
+        "开局护航与跨重启复测 · v2.0.0",
+        "https://github.com/jidekaixin2dian/fps-tune/releases/tag/v2.0.0"
       ],
       [
         "前后对照与收益档案 · v0.5.0",
@@ -31,16 +35,45 @@ window.PORTFOLIO_PROJECTS = [
       [
         "调校目录",
         "https://github.com/jidekaixin2dian/fps-tune/blob/main/catalog/catalog.json"
-      ],
-      [
-        "截图与更新说明 · v0.8.0",
-        "https://github.com/jidekaixin2dian/fps-tune/releases/tag/v0.8.0"
       ]
     ],
     "release": {
-      "version": "0.8.0",
-      "summary": "单项检测失败时会标明原因，其余项继续检查。诊断包也会记录这些错误，并隐去用户名和路径。",
-      "date": "2026-11-29"
+      "version": "2.0.0",
+      "summary": "新增开局护航和显卡采样。20 个需重启的调校项可以在重启后接着测。",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "id": "recall",
+    "name": "Recall Search · 会话搜索",
+    "repo": "dsh-recall-search",
+    "role": "原创插件",
+    "category": "agent",
+    "tags": "DSH / JavaScript / SQLite",
+    "description": "跨工作区搜旧对话，读一读前后文，把需要的那句话引用到当前草稿。",
+    "subtitle": "记得那句话，忘了在哪次对话里？",
+    "problem": "隔了几周再写发版文档，记得讨论过验收清单，却想不起是在哪个工作区。",
+    "approach": "在运行 DSH 的电脑上建立索引，按会话归拢结果。点开一条消息就能读前后文，选中一句即可引用，发送时机由你决定。",
+    "result": "v0.2.0 可以只搜会话标题、消息正文或附件名，也能限定起止日期。换到新会话后，引用的内容会插进已有草稿。",
+    "boundary": "只搜索当前配置下有权访问且已建立索引的会话。附件只查文件名，引用只取消息正文。",
+    "links": [
+      [
+        "项目文档",
+        "https://github.com/jidekaixin2dian/dsh-recall-search#readme"
+      ],
+      [
+        "按位置和日期筛选 · v0.2.0",
+        "https://github.com/jidekaixin2dian/dsh-recall-search/releases/tag/v0.2.0"
+      ],
+      [
+        "社区目录已收录 · #20846",
+        "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20846"
+      ]
+    ],
+    "release": {
+      "version": "0.2.0",
+      "summary": "可按标题、正文或附件名搜索，再用日期缩小范围。找到原话后，选中就能引用。",
+      "date": "2026-12-27"
     }
   },
   {
@@ -103,7 +136,7 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/jidekaixin2dian/dsh-run-receipt/releases/tag/v0.1.0-beta.2"
       ],
       [
-        "社区目录申请 · #20643",
+        "社区目录已收录 · #20643",
         "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20643"
       ]
     ],
@@ -115,25 +148,25 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "context",
-    "name": "Toolgate · 工具闸门",
+    "name": "ToolGate · 工具闸门",
     "repo": "dsh-toolgate",
     "role": "原创插件",
     "category": "agent",
     "tags": "DSH / MCP / JavaScript",
-    "description": "让下一轮只带需要的工具。按 MCP 服务器管理工具 schema，同时照看服务器配置与 Skill。",
+    "description": "给当前会话收起暂时用不到的工具。MCP 连接保持在线，需要时随时打开。",
     "subtitle": "工具可以很多，这一轮只带需要的。",
     "problem": "MCP 服务器越装越多，每个工具的完整 schema 都会进入请求。还没开始对话，上下文已被工具说明占去一部分。",
-    "approach": "把配置与暴露分开：按服务器分组，在 prompt 组装前隐藏不需要的工具 schema；MCP 进程继续运行，组可以随时恢复。",
-    "result": "v0.2.7 按单个工具估算节省量。整组和组内工具同时关闭时只计算一次。MCP 配置被启动设置覆盖后，可以回到实际生效的配置文件里修改。",
-    "boundary": "token 数是 schema 与 Skill 描述的估算，不是模型分词器的精确值。部分在 Agent 作用域动态注册的 MCP 工具不能由该插件隐藏。独立社区插件，不代表 DeepSeek 官方产品。",
+    "approach": "在组装下一轮请求前，按服务器分组隐藏工具定义。打开预算页，能看到每组工具大约占用多少上下文。",
+    "result": "v0.3.0 可以为单个会话隐藏工具组，也可以恢复全局默认。会话关闭后，这些临时设置自动清除。",
+    "boundary": "单个工具的开关仍是全局设置。预算为估算值，部分动态注册的工具无法隐藏。这是独立社区插件。",
     "links": [
       [
         "项目文档",
         "https://github.com/jidekaixin2dian/dsh-toolgate#readme"
       ],
       [
-        "工具预算与配置来源 · v0.2.7",
-        "https://github.com/jidekaixin2dian/dsh-toolgate/releases/tag/v0.2.7"
+        "按会话管理工具组 · v0.3.0",
+        "https://github.com/jidekaixin2dian/dsh-toolgate/releases/tag/v0.3.0"
       ],
       [
         "Desktop 市场与 Web CLI 安装说明 · #19",
@@ -154,9 +187,9 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "visual": "context",
     "release": {
-      "version": "0.2.7",
-      "summary": "可以查看单个工具占用的上下文预算。整组和单项都关闭时，节省量只计算一次。",
-      "date": "2026-12-02"
+      "version": "0.3.0",
+      "summary": "给单个会话调整工具组，关闭会话后自动恢复。其他会话沿用各自的设置。",
+      "date": "2026-12-11"
     }
   },
   {
@@ -166,12 +199,12 @@ window.PORTFOLIO_PROJECTS = [
     "role": "原创插件",
     "category": "agent",
     "tags": "DSH / TypeScript / Agent Teams",
-    "description": "主代理等队友时，也能及时接到你的新想法。结束这一次等待，队友继续工作。",
+    "description": "主代理在等队友时，你可以插一句话。主代理先接收新消息，队友继续工作。",
     "subtitle": "你说下一步，团队继续做。",
-    "problem": "Agent Teams 的主代理停在 wait_agent 中时，新消息可能要等队友变化或等待超时后才能被下一步领取。",
-    "approach": "复用宿主当版的官方 Team 工具，识别同一 Lead 的 user Steer，仅结束本次等待，再由原生 AgentLoop 领取原消息；不取消队友，也不重发消息。",
-    "result": "v0.2.3 适配 DSH 0.2.3-alpha.3。主代理在 PTC 里等待队友时也能收到插话。如果 Workflow 工具改过名，可以在配置里填入新名称。",
-    "boundary": "只响应同一主代理会话里的 Steer。正常排队的消息保留原有顺序，已经运行的工作流和队友继续执行。使用前需启用 DSH 官方 Agent Teams。",
+    "problem": "团队任务跑到一半想补充要求，主代理却在等队友返回，消息往往要等到下一步才能被读到。",
+    "approach": "识别主代理会话里的插话，结束这一次等待。原消息仍由宿主读取，既不重复发送，也不会取消队友的任务。",
+    "result": "v0.2.4 在主代理同时等待多个后台任务时，如果它读了插话还没回答就再次等待，插件会提醒它先回复。每次插话最多提醒一次。",
+    "boundary": "需先启用 DSH 官方 Agent Teams。普通排队消息顺序不变。前台 PowerShell 插话另需适配模块，停止命令不会撤销已发生的写入。",
     "links": [
       [
         "项目文档",
@@ -182,8 +215,8 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/jidekaixin2dian/dsh-team-flow/pull/17"
       ],
       [
-        "插话与工作流兼容说明 · v0.2.3",
-        "https://github.com/jidekaixin2dian/dsh-team-flow/releases/tag/v0.2.3"
+        "多任务等待与插话 · v0.2.4",
+        "https://github.com/jidekaixin2dian/dsh-team-flow/releases/tag/v0.2.4"
       ],
       [
         "验证矩阵",
@@ -196,9 +229,9 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "visual": "team",
     "release": {
-      "version": "0.2.3",
-      "summary": "等队友时可以插话。下一次前台工作流会等这条消息先处理，正在执行的工作流继续运行。",
-      "date": "2026-12-02"
+      "version": "0.2.4",
+      "summary": "等多个后台任务时，主代理如果读完插话又继续等待，插件会提醒它先回复一次。",
+      "date": "2026-12-28"
     }
   },
   {
@@ -208,16 +241,20 @@ window.PORTFOLIO_PROJECTS = [
     "role": "原创插件",
     "category": "interface",
     "tags": "DSH / JavaScript / 文件操作",
-    "description": "从聊天里的文件引用，直接打开、预览、定位或另存。文件和链接的常用操作，放进右键菜单。",
-    "subtitle": "看到文件，就能接着处理。",
+    "description": "在聊天里右键点文件，就能预览、另存或打开。遇到代码引用，还能连同路径和行号一起复制。",
+    "subtitle": "带走这段代码，也带上它的出处。",
     "problem": "Agent 给出文件后，复制路径、找应用、定位文件夹往往还要切换窗口。不同位置的引用也缺少统一操作入口。",
-    "approach": "为聊天引用、交付卡片、工具结果和提供路径的侧栏接入右键菜单，沿用宿主的文件接口与路径授权。",
-    "result": "v0.1.25 可以在文档预览标题上点右键，直接操作这份预览所属会话的文件。切换工作目录后，相对路径按新目录查找。预览的原文件暂时找不到时，可以重试。",
-    "boundary": "用于 DSH 图形与 Web 界面。应用列表取决于系统关联；文件访问遵守宿主授权，HTML / SVG 默认静态预览并阻止脚本和外部资源。",
+    "approach": "给聊天引用、交付卡片和工具结果加上右键菜单。代码引用能直接预览上下文，文件操作沿用宿主的路径授权。",
+    "result": "v0.4.0 支持远程工作区。预览、下载和引用都指向远程文件，菜单会收起只适用于本机的操作。",
+    "boundary": "可选应用取决于系统关联，文件访问遵守 DSH 授权。HTML 和 SVG 默认静态预览，阻止脚本和外部资源。",
     "links": [
       [
         "项目文档",
         "https://github.com/jidekaixin2dian/dsh-file-actions#readme"
+      ],
+      [
+        "远程工作区与文件预览 · v0.4.0",
+        "https://github.com/jidekaixin2dian/dsh-file-actions/releases/tag/v0.4.0"
       ],
       [
         "文档预览与相对路径 · #28",
@@ -233,9 +270,9 @@ window.PORTFOLIO_PROJECTS = [
       ]
     ],
     "release": {
-      "version": "0.1.25",
-      "summary": "右键文档预览标题即可操作所属会话的文件。换工作目录后，相对路径也会跟着更新。",
-      "date": "2026-12-02"
+      "version": "0.4.0",
+      "summary": "远程文件也能直接预览、下载或引用。菜单会自动隐藏只适用于本机的选项。",
+      "date": "2026-12-28"
     }
   },
   {
@@ -324,9 +361,13 @@ window.PORTFOLIO_PROJECTS = [
     "subtitle": "任务在跑，人不用一直盯着窗口。",
     "problem": "浏览器里的 AI 编码会话容易被窗口淹没。任务完成了没有、今天花了多少、怎样快速回到项目，都需要更直接的入口。",
     "approach": "围绕 pi-web 构建 Windows 桌面外壳。监听会话结束状态、汇总 token 成本，提供系统托盘、全局热键和文件夹右键入口。",
-    "result": "公开主分支已将包版本更新到 1.2.0。可按提供商拉取模型列表、比较差异、备份后合并到 models.json，也可检查并更新内核。托盘通知与 Ctrl+Alt+P 快捷入口仍可使用。",
+    "result": "主分支的包版本为 1.3.0。可从托盘拉取模型列表、比较差异，先备份再合并到 models.json。用 Ctrl+Alt+P 就能呼出或隐藏窗口。",
     "boundary": "这是基于 agegr/pi-web 的第三方桌面外壳；AI 编码内核与 Web UI 来自上游项目。",
     "links": [
+      [
+        "主分支包版本",
+        "https://github.com/jidekaixin2dian/piweb-desk/blob/main/package.json"
+      ],
       [
         "主分支 · 模型列表差异与备份",
         "https://github.com/jidekaixin2dian/piweb-desk/commit/a9d5b5a3e7b6de0f068a9e4fffcdb689a7faba4c"
@@ -531,50 +572,12 @@ window.PORTFOLIO_PROJECTS = [
         "https://github.com/elysia395/dsh-wallpaper-engine/pull/347"
       ],
       [
-        "修复提案 PR #100",
-        "https://github.com/elysia395/dsh-wallpaper-engine/pull/100"
-      ],
-      [
         "研究分支",
         "https://github.com/jidekaixin2dian/dsh-wallpaper-engine"
       ],
       [
         "社区上游",
         "https://github.com/elysia395/dsh-wallpaper-engine"
-      ]
-    ]
-  },
-  {
-    "id": "sidebar",
-    "name": "DSH Better Sidebar",
-    "repo": "DSH-better-sidebar",
-    "owner": "omdsh-dev",
-    "role": "上游提案 · 开放中",
-    "category": "interface",
-    "tags": "Plugins / Workbench",
-    "compact": true,
-    "description": "提议让任务触发的侧栏在任务结束后自动收起，同时保留用户手动打开的面板。",
-    "subtitle": "任务结束，把对话区还给正在聊天的人。",
-    "problem": "子代理或后台任务会自动展开侧栏，结束后仍占用对话区。",
-    "approach": "提供默认关闭的选项。当前会话的相关任务全部结束并持续空闲三秒后，收回由任务自动打开的侧栏。",
-    "result": "截至 2026-12-02，侧栏自动收起提案 #738 仍在上游讨论中。",
-    "boundary": "此处记录公开提案的行为，合入与发行进展见上游。",
-    "links": [
-      [
-        "查看开放中的 #738",
-        "https://github.com/omdsh-dev/DSH-better-sidebar/pull/738"
-      ],
-      [
-        "研究分支",
-        "https://github.com/jidekaixin2dian/DSH-better-sidebar"
-      ],
-      [
-        "社区上游",
-        "https://github.com/omdsh-dev/DSH-better-sidebar"
-      ],
-      [
-        "插件接入文档",
-        "https://github.com/omdsh-dev/DSH-better-sidebar/blob/main/docs/external-plugin-guide.md"
       ]
     ]
   }

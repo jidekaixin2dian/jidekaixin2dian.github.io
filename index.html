@@ -1,78 +1,231 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="blueprint" data-type="software">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#193eb8">
-  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <meta name="theme-color" content="#ffffff">
   <title>记得开心一点 · 开源作品集</title>
-  <meta name="description" content="记得开心一点的个人作品集。翻看 FPS 帧律、DSH 插件和 Windows 工具的真实界面，也可以跟着《出去一下》走走上海。">
+  <meta name="description" content="记得开心一点的个人作品集。一起看看 FPS 帧律、Recall Search、Windows 工具和 AI 插件，再去上海走走。">
   <link rel="canonical" href="https://jidekaixin2dian.github.io/">
-  <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="记得开心一点 · 开源作品集"><meta property="og:description" content="Windows 工具、AI 工作流，还有一份给上海散步者的短途路线手记。">
-  <meta property="og:url" content="https://jidekaixin2dian.github.io/"><meta property="og:image" content="https://jidekaixin2dian.github.io/share-cover.png">
-  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jidekaixin2dian.github.io/share-cover.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="记得开心一点 · 开源作品集">
+  <meta property="og:description" content="我和 AI 一起做开源工具，也写上海的散步路线。">
+  <meta property="og:url" content="https://jidekaixin2dian.github.io/">
+  <meta property="og:image" content="https://jidekaixin2dian.github.io/share-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jidekaixin2dian.github.io/share-cover.png">
   <link rel="icon" href="./mark.svg">
-  <script src="./theme.js"></script>
-  <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./portfolio.css"><link rel="stylesheet" href="./image-viewer.css">
-  <script src="./projects.js" defer></script><script src="./activity.js" defer></script><script src="./activity-view.js" defer></script><script src="./image-viewer.js" defer></script>
-  <script src="./site.js" defer></script><script src="./plate.js" defer></script>
-  <link rel="stylesheet" href="./labels.css">
+  <script>
+    // Previously shared editions keep both their layout and project hash.
+    if (['blueprint','fieldnotes'].includes(new URLSearchParams(location.search).get('theme'))) {
+      location.replace('./classic.html' + location.search + location.hash);
+    }
+    try {
+      if (localStorage.getItem('jk-night') === 'true') document.documentElement.dataset.night = '';
+    } catch {}
+  </script>
+  <link rel="preload" href="./images/hello.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./fonts/jk-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./image-viewer.css">
+  <link rel="stylesheet" href="./home.css">
+  <script defer src="./projects.js"></script>
+  <script defer src="./activity.js"></script>
+  <script defer src="./image-viewer.js"></script>
+  <script defer src="./project-icons.js"></script>
+  <script defer src="./home.js"></script>
+  <script defer src="./showcase.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#work">跳到作品目录</a>
-  <header class="mast" id="home"><div class="wrap mast-inner">
-    <a class="brand" href="#home"><b aria-hidden="true">jk.</b><span>记得开心一点</span></a>
-    <nav aria-label="主导航"><a href="#work">作品</a><a href="#contributions">开源贡献</a><a href="#abilities">方法</a><a href="#about">关于</a></nav>
-    <div class="editions" role="group" aria-label="网站风格">
-      <button data-theme-choice="blueprint" aria-pressed="true"><i></i>钴蓝图纸</button>
-      <button data-theme-choice="fieldnotes" aria-pressed="false"><i></i>城市手记</button>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5 M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="6.75"/><path d="m15.25 15.25 6 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 1 1 10.6 3.1a7.5 7.5 0 0 0 10.3 10.3Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="m4 12 8-8 8 8M12 4v16"/></symbol>
+  </svg>
+  <a class="skip" href="#work">跳到作品</a>
+  <header class="bar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="记得开心一点，回到首页">jk<span>.</span></a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#featured">精选作品</a><a href="#work">项目目录</a><a href="#contributions">开源动态</a><a href="#about">关于我</a>
+      </nav>
+      <div class="tools">
+        <a class="repo" href="https://github.com/jidekaixin2dian" target="_blank" rel="noopener">GitHub<svg class="icon"><use href="#out"/></svg></a>
+        <button class="round appearance" aria-label="深色模式" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg></button>
+        <button class="round menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><span></span><span></span></button>
+      </div>
     </div>
-  </div></header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title" data-enter>
-      <div class="wrap">
-        <div class="folio-line"><span><i></i> jidekaixin2dian / Portfolio</span><span>2026</span></div>
-        <div class="hero-spread">
-          <div class="hero-copy">
-            <h1 id="hero-title"><span class="blue-only" lang="en">Open<br> Works<span class="stop">.</span></span><span class="field-only" lang="en">Field<br> <em>Notes.</em></span></h1>
-            <p class="hero-sub blue-only">记得开心一点的开源作品集</p>
-            <p class="hero-sub field-only">记得开心一点的城市手记</p>
-            <p class="deck blue-only">从游戏掉帧到 Agent 等待时的一次插话，<br>我把自己遇到的问题，做成日常用得上的工具。</p>
-            <p class="deck field-only">有时做工具，有时出门走走。<br>《出去一下》收录了从上海出发的短途散步路线。</p>
-            <div class="hero-actions"><a href="#work" class="cta blue-only">浏览作品 <span>↓</span></a><a href="./go/" class="cta field-only">打开《出去一下》 <span>↗</span></a><a href="#work" class="quiet field-only">浏览作品 ↓</a><a href="#contributions" class="quiet blue-only">上游贡献 ↓</a></div>
-          </div>
-          <div class="plate blue-only">
-            <div class="plate-top"><span>Fig. <b id="plate-number">01</b> / Form study</span><span>可交互图纸</span></div>
-            <div class="drawing"><div class="register" aria-hidden="true"></div><img class="still" src="./images/trefoil.webp" alt="" width="960" height="560"><canvas id="plate-canvas" tabindex="0" role="img" aria-label="三叶结三维线稿，使用方向键旋转"></canvas></div>
-            <div class="plate-foot"><div><strong id="plate-name">Trefoil</strong><small>拖动或使用方向键旋转</small></div><div class="shape-controls" role="group" aria-label="选择图形"><button data-shape="0" aria-pressed="true">三叶结</button><button data-shape="1" aria-pressed="false">圆环</button></div></div>
-          </div>
-          <div class="photograph field-only">
-            <div class="photo-frame"><img src="./go/assets/qibao-Bn3R9dI2.webp" alt="上海七宝老镇街巷，摄于 2013 年" width="1000" height="750"></div>
-            <div class="photo-line"><span>上海 · 七宝老镇</span><a href="./go/">翻开路线 ↗</a></div>
-          </div>
-        </div>
-        <div class="hero-foot"><span class="blue-only">Windows tools / Agent workflows</span><span class="field-only">Shanghai / Walking notes</span><a href="#work">作品目录 ↓</a></div>
+  </header>
+  <main id="home">
+    <section class="hello" aria-labelledby="name">
+      <div class="greeting">
+        <img src="./images/hello.webp" width="2400" height="960" fetchpriority="high" alt="hello">
+      </div>
+      <h1 id="name">记得开心一点</h1>
+      <p>我和 AI 一起做开源工具，<wbr>也写上海的散步路线。</p>
+      <div class="actions">
+        <a class="button" href="#featured">浏览作品</a>
+        <a class="link" href="#about">关于我<svg class="icon"><use href="#next"/></svg></a>
       </div>
     </section>
-    <section class="activity wrap" id="contributions" aria-labelledby="activity-title">
-      <div class="section-heading"><div><span class="kicker">Changelog</span><h2 id="activity-title">近期进展<span>.</span></h2></div><p>核对至 <time datetime="2026-12-02">2026 年 12 月 02 日</time></p></div>
-      <div class="activity-columns"><div><h3>项目更新</h3><div id="release-list"></div></div>
-      <div><h3>上游开源贡献</h3><p id="pr-count"></p><div id="pr-highlights"></div><details id="pr-archive"><summary>完整 PR 记录</summary><div id="pr-list"></div></details></div></div>
+
+    <section class="feature band" id="featured" aria-labelledby="selected">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="selected">精选作品</h2>
+          <a class="link" href="#work">全部项目<svg class="icon"><use href="#next"/></svg></a>
+        </div>
+        <div class="posters">
+          <button class="poster fps" data-project="fps" aria-haspopup="dialog">
+            <span class="poster-copy">
+              <span class="poster-title">FPS 帧律</span>
+              <span class="tagline">改了设置，游戏更稳了吗？<br>在同一台电脑上，前后测一次。</span>
+              <span class="learn">了解帧律<svg class="icon"><use href="#next"/></svg></span>
+            </span>
+            <span class="engine" aria-hidden="true">
+              <img src="./images/velocity-back.webp" width="1350" height="1350" alt="" decoding="async">
+              <img src="./images/velocity-middle.webp" width="1350" height="1350" alt="" decoding="async">
+              <img src="./images/velocity-front.webp" width="1350" height="1350" alt="" decoding="async">
+            </span>
+          </button>
+          <button class="poster recall" data-project="recall" aria-haspopup="dialog">
+            <span class="poster-title" lang="en">Recall Search</span>
+            <span class="tagline">跨会话搜索，找回聊过的那句话。</span>
+            <span class="echo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <img src="./images/lens-sculpture.webp" alt="" width="1500" height="1200" decoding="async" loading="lazy">
+            <span class="round more" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+          </button>
+          <section class="poster walk" aria-labelledby="walk-title">
+            <img src="./images/shanghai.svg" alt="夕阳下，渡轮驶过上海陆家嘴。" width="1000" height="1000" loading="lazy">
+            <img class="ferry" src="./images/ferry.svg" alt="" width="1000" height="1000" loading="lazy">
+            <h3 class="poster-title" id="walk-title">出去一下</h3>
+            <p class="tagline">在上海，留半天去散步。</p>
+            <a class="walk-link" href="./go/">挑一条路线<svg class="icon"><use href="#out"/></svg></a>
+            <button class="round more" data-project="walk" aria-label="了解《出去一下》" aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg></button>
+          </section>
+        </div>
+      </div>
     </section>
-    <section class="work wrap" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><div><span class="kicker">Selected work</span><h2 id="work-title">作品目录<span>.</span></h2></div><p>工具、插件和开源贡献</p></div>
-      <div class="filter-bar"><div class="filter-group" role="group" aria-label="按领域筛选项目"><button class="filter active" data-filter="all" aria-pressed="true">全部作品</button><button class="filter" data-filter="windows" aria-pressed="false">Windows 工具</button><button class="filter" data-filter="agent" aria-pressed="false">AI 工作流</button><button class="filter" data-filter="interface" aria-pressed="false">界面与体验</button></div><p id="result-count" role="status"></p></div>
-      <div id="featured-projects"></div><h3 id="collection-heading">更多作品与开源实践</h3><div id="projects" class="project-grid"></div>
-      <noscript><p>可以直接在 <a href="https://github.com/jidekaixin2dian">GitHub</a> 浏览项目与发行记录。</p></noscript>
+
+    <section class="wrap band catalog" id="work" aria-labelledby="catalog-title">
+      <div class="heading">
+        <h2 id="catalog-title">项目目录</h2>
+        <label class="search"><svg class="icon"><use href="#find"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索项目" aria-label="搜索项目、技术或功能"></label>
+      </div>
+      <div class="filter-bar">
+        <div class="filters" role="group" aria-label="按领域筛选">
+          <button data-filter="all" aria-pressed="true">全部</button><button data-filter="windows" aria-pressed="false">Windows</button><button data-filter="agent" aria-pressed="false">AI 工作流</button><button data-filter="interface" aria-pressed="false">界面与体验</button>
+        </div>
+        <span id="count" role="status"></span>
+      </div>
+      <div id="projects"></div>
+      <button id="expand" class="pill" hidden>展开全部</button>
+      <noscript>启用 JavaScript 可查看项目详情，也可以前往 <a href="https://github.com/jidekaixin2dian">GitHub 查看项目</a>。</noscript>
     </section>
-    <div id="extended-content"></div>
+
+    <section class="exhibit" id="exhibit" aria-labelledby="exhibit-title">
+      <div class="wrap">
+        <div>
+          <h2 id="exhibit-title">一个想法，<br>怎样变成工具？</h2>
+          <div class="stories" role="group" aria-label="三个项目故事">
+            <button id="story-fps" data-project="fps" aria-haspopup="dialog">调了设置，游戏更稳了吗？<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button id="story-context" data-project="context" aria-haspopup="dialog">AI 工具太多，怎么按需启用？<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button id="story-handoff" data-project="handoff" aria-haspopup="dialog">换个会话，怎么接着做？<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          </div>
+          <a class="link" href="./studio.html">实作档案<svg class="icon"><use href="#next"/></svg></a>
+        </div>
+        <div class="orbit">
+          <img src="./images/titanium.webp" width="1440" height="1440" alt="七层钛灰色金属带交织成的三叶结" loading="lazy">
+          <video muted playsinline preload="none" width="896" height="896" aria-hidden="true" data-src="./images/orbit.mp4"></video>
+          <button class="round play" aria-label="播放三叶结特写" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="updates band" id="contributions" aria-labelledby="updates-title">
+      <div class="wrap">
+        <div class="heading"><h2 id="updates-title">开源动态</h2><p>更新于 <time id="updated"></time></p></div>
+        <div class="spectrum" hidden>
+          <h3 class="totals"><span><b id="merged"></b> 已合入 PR</span><span><b id="upstreams"></b> 上游仓库</span></h3>
+          <div class="wave">
+            <div class="glass" aria-hidden="true"></div>
+            <input type="range" id="scrub" min="0" step="1" aria-label="按日期浏览已合入的上游 PR" aria-describedby="scrub-help">
+          </div>
+          <div class="highlight">
+            <p id="current-pr"></p>
+            <a class="pr-title" target="_blank" rel="noopener"><span></span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <p id="scrub-help">滑过预览 PR，点按固定</p>
+        </div>
+        <div class="streams">
+          <section><h3>项目发布</h3><div id="releases"></div></section>
+          <section><h3>上游贡献</h3><div id="prs"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap band about" id="about" aria-labelledby="about-title">
+      <div class="biography">
+        <button class="smile" aria-label="向我眨眨眼" aria-pressed="false">
+          <img src="./images/smile.webp" alt="" width="1080" height="900" loading="lazy">
+          <img src="./images/smile-wink.webp" alt="" width="1080" height="900" loading="lazy">
+        </button>
+        <div class="bio">
+        <h2 id="about-title">很高兴遇见你。</h2>
+        <p>我在 GitHub 上叫 <strong>jidekaixin2dian</strong>，<wbr>也就是<span class="nickname">「记得开心一点」</span>。</p>
+        <p>游戏掉帧时，我想知道哪项设置真的有用。和 AI 聊久了，我又想找回几周前的一句话。这些小麻烦，慢慢变成了这里的作品。</p>
+        <p>我负责提需求、试用和反馈，多数代码由 AI 协助完成。</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/jidekaixin2dian" target="_blank" rel="noopener">去 GitHub<svg class="icon"><use href="#out"/></svg></a>
+          <button class="link" id="copy-profile">复制主页链接</button>
+        </div>
+        </div>
+      </div>
+      <section class="methods" id="abilities" aria-labelledby="methods-title">
+        <h3 id="methods-title">我怎么做工具</h3>
+        <details open><summary>先问，改完怎么知道有没有用？</summary>
+          <p>同一台电脑，同一个游戏场景，只改一项设置。帧律把两次结果放在一起，帮我决定要不要改回去。</p>
+          <button class="link" data-project="fps">看帧律的前后对照<svg class="icon"><use href="#next"/></svg></button>
+        </details>
+        <details><summary>给结果留一条回去的路</summary>
+          <p>核对汇报时，知道一个数字错了只解决了一半。点开差异，还要能找到原来的幻灯片和表格单元格。</p>
+          <button class="link" data-project="factmesh">看看 FactMesh<svg class="icon"><use href="#next"/></svg></button>
+        </details>
+        <details><summary>让下一次从这里继续</summary>
+          <p>换一个 AI 会话之前，把已经试过的办法、关键文件和下一步写下来，省去从头再讲一遍的麻烦。</p>
+          <button class="link" data-project="handoff">看看 handoff<svg class="icon"><use href="#next"/></svg></button>
+        </details>
+      </section>
+    </section>
   </main>
-  <footer class="wrap"><div class="footer-links"><a class="brand" href="#home"><b>jk.</b>记得开心一点</a><a href="./studio.html">实作档案 ↗</a><a href="./journey.html">交互展厅 ↗</a><a href="./go/">出去一下 ↗</a><a href="https://github.com/jidekaixin2dian">GitHub ↗</a></div>
-    <p class="field-only credits">七宝照片 © Fabio Achilli，2013 · <a href="https://commons.wikimedia.org/wiki/File:Qibao_Old_Town,_Shanghai,_China_(9740731704).jpg">原图</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+  <footer>
+    <div class="wrap">
+      <div class="bottom">
+        <a class="brand" href="#home" aria-label="回到首页">jk<span>.</span></a>
+        <nav aria-label="更多页面">
+          <a href="./studio.html">实作档案</a><a href="#exhibit">项目故事</a><a href="./go/">出去一下</a><a href="./classic.html">经典版</a>
+        </nav>
+      </div>
+      <div class="colophon">
+        <span>© 2026 记得开心一点</span>
+        <a href="#home">回到开头<svg class="icon"><use href="#up"/></svg></a>
+      </div>
+    </div>
   </footer>
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="kicker">Project notes</span><div><button id="share-project">复制作品链接</button><button id="dialog-close" aria-label="关闭项目详情">关闭 ×</button></div></div><div id="dialog-content"></div></dialog>
-  <div class="toast" id="toast" role="status"></div>
-</body></html>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-tools">
+      <button id="share" class="link" aria-live="polite">复制项目链接</button>
+      <button id="close" class="round" aria-label="关闭详情" autofocus><svg class="icon"><use href="#plus"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
