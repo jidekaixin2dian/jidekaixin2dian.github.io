@@ -7,9 +7,10 @@
 ## 页面与内容
 
 - `index.html`、`home.css`、`home.js` 是新版首页。浅色为默认值，深色偏好保存在本机。项目可按名称、技术和功能搜索，也能按领域筛选。项目详情地址沿用 `#project/<id>`。
-- `project-icons.js` 绘制项目图标。`showcase.js` 控制帧律的三层分解、金属三叶结短片和页尾的玻璃笑脸。进入视口时才加载短片，开启减少动态效果或流量节省模式后需手动播放。
+- `project-icons.js` 绘制项目图标。`showcase.js` 控制帧律的旋转拆解、会话检索的涟漪和页尾的玻璃笑脸。点帧律图形重播，点文字打开详情。`river.css` 让渡轮、飞鸟和江面反光各自随滚动变化。
+- `orbit.js` 用 4 张 WebP 图集在画布上播放 96 帧金属三叶结。轻点图形或播放键可播放、暂停，左右拖动或按方向键可逐段旋转。触屏等待用户操作。开启减少动态效果或节省流量时，三叶结和帧律都等手动播放才加载动画。
 - `classic.html` 保留钴蓝图纸和城市手记。已有的 `?theme=blueprint` 和 `?theme=fieldnotes` 分享地址会带原查询参数和项目锚点打开经典版。
-- `studio.html` 是实作档案，`go/` 是上海短途路线《出去一下》。首页 `#exhibit` 直接打开三个项目故事。旧 `journey.html` 仅跳转，带 `problem=fps`、`context` 或 `handoff` 的链接直达对应详情。
+- `studio.html` 是实作档案，`go/` 是上海短途路线《出去一下》。手机可以滑动照片选路线，点选站点切换地图目标。`go/出去一下-离线版.html` 可单独保存。首页 `#exhibit` 直接打开三个项目故事。旧 `journey.html` 仅跳转，带 `problem=fps`、`context` 或 `handoff` 的链接直达对应详情。
 - `projects.js` 保存项目、原作者、发行版本和证据链接。`activity.js` 只记录 jidekaixin2dian 向其他仓库提交并已合入的公开 PR。合入日期按 UTC 记录。首页色谱从左到右按时间排列，每片玻璃对应一条 PR，轮廓为装饰。可滑动、点按或用键盘方向键查看，点标题前往 GitHub。
 - 2026 年 12 月 29 日这版收录 17 个项目、9 条发行记录。7 个上游仓库合入了 17 条 PR，其中 7 条是插件目录更新。
 
@@ -30,10 +31,13 @@ blender -b -t 6 -P scripts/hello.py -- 1080 72 images/smile-wink.webp
 blender -b -t 6 -P scripts/sculptures.py -- 1350 84 images/velocity-front.webp
 blender -b -t 6 -P scripts/sculptures.py -- 1350 84 images/velocity-middle.webp
 blender -b -t 6 -P scripts/sculptures.py -- 1350 84 images/velocity-back.webp
+blender -b --factory-startup --python-exit-code 1 -P scripts/velocity_motion.py -- 704 64 work/velocity
+ffmpeg -framerate 25 -i work/velocity/frame-%03d.png -frames:v 72 -c:v libwebp_anim -pix_fmt bgra -quality 91 -compression_level 5 -loop 1 images/velocity-motion.webp
 node scripts/trails.mjs images/trails.webp
 node scripts/shanghai.mjs
 blender -b -t 6 -P scripts/orbit.py -- path/to/cover_blender_scene.py work/orbit
 ffmpeg -hide_banner -loglevel error -framerate 30 -start_number 1 -i work/orbit/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -vf scale=896:896:flags=lanczos -crf 21 -preset slow -movflags +faststart -an -frames:v 120 images/orbit.mp4
+ffmpeg -v error -i images/orbit.mp4 -vf "fps=24,scale=512:512:flags=lanczos,tile=6x4" -c:v libwebp -q:v 80 -compression_level 5 'images/orbit-%d.webp'
 blender -b -t 6 -P scripts/sculptures.py -- 1500 96 images/lens-sculpture.webp
 ```
 

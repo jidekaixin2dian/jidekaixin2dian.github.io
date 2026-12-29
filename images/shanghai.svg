@@ -33,10 +33,6 @@
 <path d="M-200 419Q20 398 75 413Q130 403 250 422H-200ZM461 503Q694 473 829 488L1140 470V502ZM650 410L1030 367V380ZM-110 475Q137 451 191 473L457 481ZM26 350Q202 344 319 355ZM718 568L1112 526V561Z"/>
 </g>
 <path d="M0 443 294 439 0 454M0 500 391 506 0 511M1000 422 840 449 1000 439M1000 452 531 496 1000 465M1000 558 568 570 1000 564" fill="#fff4bd" opacity=".43"/>
-<use href="#gull" transform="translate(272 479) rotate(-12) scale(.75)"/>
-<use href="#gull" transform="translate(205 451) rotate(13) scale(.52)"/>
-<use href="#gull" transform="translate(320 448) rotate(10) scale(.33)"/>
-<use href="#gull" transform="translate(110 456) rotate(-11) scale(.4)"/>
 <use href="#gull" transform="translate(896 337) rotate(14) scale(.42)"/>
 <use href="#gull" transform="translate(855 361) rotate(-11) scale(.28)"/>
 <path d="M70 391 164 385 325 387 184 392ZM712 439 1000 386V401ZM46 484 226 482 161 488ZM0 395 91 394 0 401Z" fill="#ffe1b3" opacity=".55"/>

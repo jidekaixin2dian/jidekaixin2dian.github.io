@@ -167,4 +167,5 @@ else:
         bpy.ops.object.shade_smooth()
     lens=ball(0,0,.50,.94,finish('Lens',(.89,.95,1),0,.05,.13,1))
     lens.scale.z=.145
-bpy.ops.render.render(write_still=True)
+if __name__ == '__main__':
+    bpy.ops.render.render(write_still=True)

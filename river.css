@@ -1,0 +1,78 @@
+/* All four images share the square poster coordinates. Keep the ferry between the controls. */
+.walk { container: huangpu / inline-size }
+.walk img { pointer-events: none }
+.walk .ferry {
+  --depart: 23%; --arrive: max(-8%, 167px - 34%); --sail: -5%;
+  transform-origin: 53% 85%;
+}
+@container huangpu (width < 448px) {
+  .walk .ferry {
+    --depart: 16%; --arrive: max(-2%, 153px - 38%); --sail: -2%;
+    scale: .89;
+    translate: 10% -1%;
+  }
+}
+@container huangpu (width < 300px) {
+  .walk .ferry {
+    --depart: 14%; --arrive: 10%; --sail: -1%;
+    scale: .74;
+    translate: 12% -1%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scrolling moves the layers. Pointer and keyboard gestures add a short glide. */
+  @supports (animation-timeline: view()) {
+    @keyframes crossing {
+      from { translate: var(--depart) -1.6% }
+      to { translate: var(--arrive) 0 }
+    }
+    @keyframes flight {
+      from { translate: -6% 1% }
+      55% { translate: 1.5% -2.5% }
+      to { translate: 8% -4% }
+    }
+    @keyframes glimmer {
+      from { translate: -2% 0; opacity: .3 }
+      28% { opacity: .95 }
+      48% { opacity: .42 }
+      69% { opacity: 1 }
+      to { translate: 3% .65%; opacity: .32 }
+    }
+    .walk { view-timeline-name: --river }
+    .walk .ferry { animation-name: crossing }
+    .walk .river-gulls { animation-name: flight }
+    .walk .river-glints { animation-name: glimmer }
+    .walk :is(.ferry, .river-gulls, .river-glints) {
+      animation-timeline: --river;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    /* Let the bow come into view before starting the crossing. */
+    .walk .ferry, .walk .river-glints { animation-range: entry 85% exit 24% }
+  }
+  @supports not (animation-timeline: view()) {
+    .walk.in-view .ferry { animation: docking 4.6s ease-out both }
+    .walk.in-view .river-gulls { animation: glide 4.4s ease-out both }
+    .walk.in-view .river-glints { animation: shimmer 2.1s ease-in-out 2 }
+    @keyframes docking { from { translate: var(--depart) -1.6% } to { translate: var(--arrive) 0 } }
+    @keyframes glide { from { translate: -6% 1% } to { translate: 5% -3% } }
+    @keyframes shimmer { 50% { opacity: .24; translate: -2% .5% } }
+  }
+  .walk:focus-within { --drift: 1 }
+  @media (hover: hover) {
+    .walk:hover { --drift: 1 }
+  }
+  .walk .ferry {
+    transition: transform 2.4s ease-in-out;
+    transform: translate(calc(var(--sail) * var(--drift, 0)), calc(.4% * var(--drift, 0)));
+  }
+  .walk .river-gulls {
+    transition: transform 2.1s ease-in-out;
+    transform: translate(calc(4% * var(--drift, 0)), calc(-1.5% * var(--drift, 0)));
+  }
+  .walk .river-glints {
+    transition: transform 1.8s ease-in-out;
+    transform: translateX(calc(-2% * var(--drift, 0)));
+  }
+}

@@ -43,10 +43,6 @@ ${grad('wings',[[0,'48244d'],[1,'a94b5a']],'x')}
 <path d="M-200 419Q20 398 75 413Q130 403 250 422H-200ZM461 503Q694 473 829 488L1140 470V502ZM650 410L1030 367V380ZM-110 475Q137 451 191 473L457 481ZM26 350Q202 344 319 355ZM718 568L1112 526V561Z"/>
 </g>
 <path d="M0 443 294 439 0 454M0 500 391 506 0 511M1000 422 840 449 1000 439M1000 452 531 496 1000 465M1000 558 568 570 1000 564" fill="#fff4bd" opacity=".43"/>
-<use href="#gull" transform="translate(272 479) rotate(-12) scale(.75)"/>
-<use href="#gull" transform="translate(205 451) rotate(13) scale(.52)"/>
-<use href="#gull" transform="translate(320 448) rotate(10) scale(.33)"/>
-<use href="#gull" transform="translate(110 456) rotate(-11) scale(.4)"/>
 <use href="#gull" transform="translate(896 337) rotate(14) scale(.42)"/>
 <use href="#gull" transform="translate(855 361) rotate(-11) scale(.28)"/>
 <path d="M70 391 164 385 325 387 184 392ZM712 439 1000 386V401ZM46 484 226 482 161 488ZM0 395 91 394 0 401Z" fill="#ffe1b3" opacity=".55"/>
@@ -140,22 +136,46 @@ ${repeat(9,i=>`<path fill="#1e1533" d="M${31+i*87} ${843+i*17}h10v160H${31+i*87}
 <path fill="#251537" d="M1000 967Q968 943 947 969Q927 961 898 983L827 1000H1000Z"/>
 </svg>`;
 writeFileSync(new URL('../images/shanghai.svg', import.meta.url),svg);
+// The nearer birds cross the sun. The smaller pair stays high over the far bank.
+const gulls = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<g fill="#63274b">
+<path d="M236 478Q249 471 265 475Q274 459 291 457Q277 463 269 479L273 480L265 481Q253 475 236 478Z"/>
+<path d="M174 434Q184 434 193 444Q202 439 213 444Q200 442 193 449Q185 439 174 434Z"/>
+<path d="M111 442Q118 437 125 438Q129 431 138 430Q130 434 127 441Q119 439 111 442Z"/>
+<path d="M295 427Q302 427 308 431Q316 423 326 424Q318 425 309 435Q302 430 295 427Z"/>
+</g></svg>`;
+writeFileSync(new URL('../images/river-gulls.svg', import.meta.url),gulls);
+// Keep the highlights below the quay, inside the line of reflected sunlight.
+const glints = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<g fill="#fffce0">
+<path d="M341 770L390 766 468 770 394 771ZM293 786L341 782 370 785ZM377 790L419 786 476 788ZM247 810L310 806 379 809 304 811ZM326 826L405 821 474 824 409 826ZM208 844L300 838 344 841 280 844ZM305 858L394 852 446 856 380 858ZM247 882L349 876 427 879 335 882ZM331 902L433 897 515 900 410 902ZM411 925L494 920 545 923Z"/>
+<path opacity=".8" d="M260 803L269 800 286 802ZM431 812L467 808 509 810ZM221 829L244 826 269 827ZM352 836L386 832 410 834ZM281 863L307 860 332 862ZM420 874L463 871 483 873ZM353 890L393 886 437 888ZM515 939L554 934 613 937Z"/>
+</g></svg>`;
+writeFileSync(new URL('../images/river-glints.svg', import.meta.url),glints);
 const ferry = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
 <!-- An evening ferry and its wake. -->
-<path fill="#ffe7a0" d="M359 867Q632 863 801 875L1000 888 787 884 929 895 700 886 801 899 603 876 594 883Z"/>
-<path fill="#fb8b60" d="M464 884 768 891 686 885 541 881ZM407 878 632 881 552 875Z"/>
+<defs>
+${grad('foam',[[0,'fff6b9'],[.33,'ffda89'],[.77,'ff9e6b',.62],[1,'ff956f',0]],'x')}
+</defs>
+<path fill="url(#foam)" d="M631 866Q721 862 820 856L768 862 988 855 754 868 903 871 738 874 816 882 1000 899 746 883 892 903Q761 889 636 875Z"/>
+<path fill="#ffb26b" d="M454 884 771 894 679 885 541 881ZM407 878 632 881 552 875ZM742 884 842 897 791 892ZM828 866 906 863 883 866Z"/>
+<path fill="#fff2ae" d="M647 870L674 862 672 867 711 865 697 869 766 870 698 874 758 881 673 876 627 875ZM742 865L794 861 775 865ZM774 883L831 887 802 887Z"/>
 <g fill="#35183f">
 <path d="M392 840 465 848 667 848 655 872H438Q410 864 392 840ZM460 839V817H641V857H460Z"/>
 <path d="M479 824 489 798H592L611 817H623V846ZM520 804V787H527V803ZM554 805V782H572V806Z"/>
 <path d="M429 849V836H452V852M645 847V834H667V854Z"/>
 <path d="M442 817H651M479 798H601M590 794V769M513 799V752M503 770H526M580 783H604M523 806H539" fill="none" stroke="#38183d" stroke-width="4"/>
 <path d="M461 817 513 763 570 804 589 780 651 840M446 852 447 829H666M451 835H658M453 797H615V816M455 803H481" fill="none" stroke="#38183d" stroke-width="2"/>
-<path d="M510 752 482 747 499 756 487 760 510 762Z" fill="#e63647"/>
+<path d="M510 752Q500 750 483 746L491 755 485 759Q499 759 510 763Z" fill="#e63647"/>
+<path d="M444 816H562M480 796H545M513 753V767M398 842L464 850H547" fill="none" stroke="#ffb46b" stroke-width="2.5"/>
 <path d="M403 846 464 853H665M472 839H604" fill="none" stroke="#ba5061" stroke-width="3"/>
 <path d="M487 809H594M465 827H638" stroke="#ffe19a" stroke-width="10" stroke-dasharray="11 3 5 3"/>
+<path d="M487 809H520M466 827H520M590 827H611" stroke="#fffae2" stroke-width="9" stroke-dasharray="11 3 5 3"/>
+<circle cx="590" cy="769" r="3" fill="#fffbd7"/>
 <path d="M438 870H647L650 865H428Z" fill="#ee674c"/>
 </g>
-<path d="M359 860 419 865 409 855 453 871 495 874H425ZM608 875 658 865 683 876Z" fill="#ffdd98"/>
+<path d="M365 864L405 864 395 855 421 863 416 857 438 868 490 872 467 875 413 872ZM608 875 651 866 675 872Z" fill="#fff0b1"/>
 <path fill="#411944" opacity=".71" d="M441 875H661L640 883H535L603 897 464 886 523 883Z M473 899 650 894 588 905 474 904Z M508 910 612 909 585 915Z"/>
+<path d="M475 889L500 888 515 890 487 892ZM550 895L586 893 601 896ZM505 904L553 902 530 906ZM615 885L661 883 644 887Z" fill="#ffc279" opacity=".8"/>
 </svg>`;
 writeFileSync(new URL('../images/ferry.svg', import.meta.url),ferry);

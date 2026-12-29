@@ -1,6 +1,6 @@
 @font-face {
   font-family: "JK Extra";
-  src: url("./fonts/jk-extra.woff2") format("woff2");
+  src: url("./fonts/jk-extra.woff2?v=3") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
@@ -147,7 +147,22 @@ h3 { font-size: clamp(24px, 2vw, 30px) }
   color: #fff; aspect-ratio: 2.22; align-items: flex-start; justify-content: center; text-align: left;
   padding: 4% 0 5% 7%; --spread: 0;
 }
-.poster-copy { position: relative; z-index: 1 }
+.poster-copy { text-align: inherit; text-wrap: balance }
+.poster-copy::before { content: ""; position: absolute; inset: 0 }
+.poster-copy:focus-visible::before, .run-engine:focus-visible { outline: 3px solid #7bc6ff; outline-offset: -6px; border-radius: var(--radius) }
+.poster-copy:focus-visible { outline: none }
+.fps::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: inherit; mix-blend-mode: screen; opacity: 0;
+  mask-image: linear-gradient(114deg, transparent 18%, #000 42%, #0002 56%, #000 65%, transparent 74%);
+  mask-size: 300% 100%;
+}
+.fps.running::after { animation: race 1.36s ease-in-out 2 }
+@keyframes race {
+  0% { opacity: 0; mask-position: 100% 0 }
+  28%,70% { opacity: .98 }
+  100% { opacity: 0; mask-position: 0% 0 }
+}
 .fps .poster-title { font-size: clamp(54px, 5vw, 80px); letter-spacing: -.042em }
 .fps .tagline { color: #d9e9ff; margin-top: 18px; font-size: clamp(17px, 1.55vw, 23px) }
 .learn, .walk-link {
@@ -157,14 +172,20 @@ h3 { font-size: clamp(24px, 2vw, 30px) }
 }
 .learn .icon, .walk-link .icon { width: 14px; stroke-width: 2.5 }
 .engine { position: absolute; width: 51%; aspect-ratio: 1; top: 50%; right: 3.5%; transform: translateY(-50%); pointer-events: none }
-.engine img {
-  position: absolute; inset: 0; width: 100%;
-  translate: calc(var(--layer)*var(--spread)*3.5%) calc(var(--layer)*var(--spread)*6.3%);
-  transition: transform .62s var(--ease);
+.engine img, .plates { position: absolute; inset: 0; width: 100% }
+.plates img {
+  translate: calc(var(--layer)*var(--spread)*3.5%) calc(var(--layer)*var(--spread)*6%);
+  transition: translate .25s var(--ease);
 }
-.engine img:first-child { --layer: 1 }
-.engine img:nth-child(2) { --layer: 0 }
-.engine img:last-child { --layer: -1 }
+.plates img:first-child { --layer: 1 }
+.plates img:nth-child(2) { --layer: 0 }
+.plates img:last-child { --layer: -1 }
+.fps.running .plates { visibility: hidden }
+.run-engine { position: absolute; inset: 0 0 0 46% }
+.replay { position: absolute; right: 22px; bottom: 22px; color: #fff; background: #ffffff21; backdrop-filter: blur(14px) }
+.run-engine:hover .replay, .run-engine:focus-visible .replay { background: #ffffff38 }
+.fps.running .replay svg { animation: spin 2.88s var(--ease) }
+@keyframes spin { to { transform: rotate(360deg) } }
 .recall { background: linear-gradient(154deg,#eff9ff 5%,#c7e2ff 45%,#84acfa 100%); color: #101d32 }
 .recall img {
   width: 93%; flex: 1; min-height: 0; height: 0; object-fit: contain; padding-bottom: 2.5%;
@@ -180,30 +201,34 @@ h3 { font-size: clamp(24px, 2vw, 30px) }
 .echo i:nth-child(2) { width: 92% }
 .echo i:nth-child(3) { width: 69% }
 .echo i:nth-child(4) { width: 46% }
+@media (prefers-reduced-motion: no-preference) {
+  .recall.in-view img { animation: find-message 2.45s cubic-bezier(.42,0,.18,1) }
+  .recall.in-view .echo i { animation: ripple 1.85s .56s var(--ease) }
+  .recall.in-view .echo i:nth-child(2) { animation-delay: .42s }
+  .recall.in-view .echo i:nth-child(3) { animation-delay: .28s }
+  .recall.in-view .echo i:nth-child(4) { animation-delay: .14s }
+  @keyframes find-message {
+    30% { translate: -8% 2%; rotate: -8deg }
+    63% { translate: 6% -3%; rotate: 6deg }
+    82% { translate: -1% 1%; rotate: -2deg }
+  }
+  @keyframes ripple {
+    0% { transform: translate(-50%,-50%) scale(.74); opacity: .32 }
+    52% { transform: translate(-50%,-50%) scale(1.056); opacity: 1 }
+    100% { transform: translate(-50%,-50%) scale(1) }
+  }
+}
 .more { position: absolute; bottom: 22px; right: 22px; color: #fff; background: #10151dd9; backdrop-filter: blur(12px); z-index: 2 }
 .more .icon { width: 22px; height: 22px; stroke-width: 2.1 }
 .walk .poster-title { letter-spacing: -.035em }
 .walk { background: #ffddb9; color: #3c1634 }
 .walk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1s var(--ease) }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* The boat follows the page, so the river is still when the reader stops. */
-    @keyframes crossing {
-      from { translate: 20% -1.5% }
-      to { translate: -7% .5% }
-    }
-    .walk { view-timeline-name: --river }
-    .ferry { animation: crossing linear both; animation-timeline: --river }
-  }
-}
 .walk-link { position: absolute; bottom: 22px; left: 22px; margin: 0; background: #fffef6f5; color: #411a34; padding-block: 9px }
 .walk .more { background: #ffffffec; color: #37142e }
 @media (hover:hover) {
-  .fps:hover img { transform: translate(calc(var(--layer)*3%),calc(var(--layer)*min(6%, 8% - var(--spread)*6.3%))) }
-  .fps:hover .learn { background: #d8edff }
+  .poster-copy:hover .learn { background: #d8edff }
   .recall:hover img { transform: translateY(-2%) rotate(-4deg) scale(1.025) }
   .recall:hover .echo i { transform: translate(-50%,-50%) scale(1.08) }
-  .walk:has(.walk-link:hover) img { transform: scale(1.035) }
 }
 
 /* The titanium knot also appears on the GitHub profile. */
@@ -213,12 +238,24 @@ h3 { font-size: clamp(24px, 2vw, 30px) }
   padding-block: clamp(30px,3vw,50px);
 }
 .orbit { position: relative; width: 100%; aspect-ratio: 1; justify-self: end; isolation: isolate }
-.orbit img, .orbit video { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .26s }
-.orbit video { display: block; opacity: 0; mask-image: radial-gradient(closest-side,#000 84%,transparent 100%) }
-.orbit.playing video { opacity: 1 }
-.orbit.playing img { opacity: 0 }
-.play { position: absolute; right: 1%; bottom: 2%; background: #ffffff26; color: #fff }
+.orbit img, .orbit canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.orbit canvas { opacity: 0; mask-image: radial-gradient(closest-side,#000 84%,transparent 100%) }
+.orbit.show-frame canvas { opacity: 1 }
+.orbit.show-frame img { opacity: 0 }
+.play { position: absolute; inset: 0; width: 100%; color: #fff; touch-action: pan-y pinch-zoom; border-radius: 18px; user-select: none }
+.play .round { pointer-events: none; position: absolute; right: 1%; bottom: 2%; background: #ffffff26; width: 46px; height: 46px }
 .play .icon { fill: currentColor; stroke-width: 1.25 }
+.progress { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg) }
+.progress circle { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1 }
+#orbit-hint { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity .25s; color: #ccc; font-size: 12px; pointer-events: none; white-space: nowrap; text-shadow: 0 0 8px black }
+.orbit.loading .round { animation: pulse .65s ease-in-out infinite alternate }
+.orbit.loading img { transform: rotate(-9deg) scale(.93); transition: transform .6s var(--ease) }
+.orbit.failed #orbit-hint, .orbit.loading #orbit-hint, .play:focus-visible + #orbit-hint { opacity: 1 }
+@media (hover: none) {
+  .orbit #orbit-hint { bottom: -13px; font-size: 12px }
+  .orbit:not(.show-frame) #orbit-hint { opacity: 1 }
+}
+@keyframes pulse { to { background-color: #ffffff61 } }
 .exhibit h2 { font-size: clamp(38px,4.1vw,64px); line-height: 1.17; margin-bottom: 22px }
 .stories { width: min(100%, 415px); margin-block: 16px 13px }
 .stories button {
@@ -231,7 +268,8 @@ h3 { font-size: clamp(24px, 2vw, 30px) }
 .stories button:is(:hover,:focus-visible) .icon { color: #72baff; transform: scale(1.18) }
 .exhibit .link { color: #5daaff }
 @media (hover:hover) {
-  .play:hover { background: #ffffff45 }
+  .play:hover .round { background: #ffffff45 }
+  .play:hover + #orbit-hint { opacity: 1 }
 }
 
 /* Directory and contribution archive */
@@ -479,14 +517,15 @@ figcaption { margin-top: 12px; text-align: center; font-size: 13px }
   }
   .fps::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(#040a1c 26%,transparent 57%);
+    z-index: -1; background: linear-gradient(#040a1c 26%,transparent 57%);
   }
   .fps .poster-title { font-size: clamp(36px,8vw,52px) }
   .fps .tagline { margin-top: 9px; font-size: 16px }
   .learn { margin-top: 15px; padding: 8px 17px; font-size: 14px }
   .engine { width: min(98%,335px); right: 50%; top: 70%; transform: translate(50%,-50%) }
-  .engine img { translate: calc(var(--layer)*var(--spread)*2%) calc(var(--layer)*var(--spread)*2.5%) }
-  .fps:hover img { transform: none }
+  .plates img { translate: calc(var(--layer)*var(--spread)*2%) calc(var(--layer)*var(--spread)*2.5%) }
+  .run-engine { inset: 41% 0 0 }
+  .replay { bottom: 14px; right: 14px; width: 36px; height: 36px; font-size: 18px }
   .more { width: 36px; height: 36px }
   .more .icon { width: 20px; height: 20px }
   .walk-link { min-height: 38px; padding: 8px 16px }
@@ -550,7 +589,7 @@ figcaption { margin-top: 12px; text-align: center; font-size: 13px }
   .engine { width: min(90%, 400px); top: 68% }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fps:hover img, .recall:hover img, .walk:has(.walk-link:hover) img { transform: none }
+  .recall:hover img { transform: none }
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }

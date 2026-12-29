@@ -59,6 +59,14 @@ for (const file of ['index.html', 'classic.html', 'studio.html', 'journey.html']
   const source = await readFile(path.join(root, file), 'utf8');
   for (const match of source.matchAll(/(?:src|href)=["']([^"']+)["']/g)) await localAsset(match[1], file);
 }
+const orbit = await readFile(path.join(root, 'orbit.js'), 'utf8');
+for (const [,asset] of orbit.matchAll(/['"](\.\/images\/[^'"]+\.webp)['"]/g)) await localAsset(asset, 'orbit.js');
+await localAsset('images/orbit.mp4', 'orbit source');
+const routes = await readFile(path.join(root, 'go/index.html'), 'utf8');
+for (const [,asset] of routes.matchAll(/(?:src|href)=["'](\.\/[^"']+)["']/g)) {
+  await localAsset('go/' + asset, 'go/index.html');
+}
+await localAsset('go/出去一下-离线版.html', 'go');
 // The home page also loads its project galleries dynamically and hosts its own fonts.
 vm.runInNewContext(await readFile(path.join(root, 'project-icons.js'), 'utf8'), context);
 for (const id of ids) {
